@@ -1,4 +1,4 @@
-﻿# Health OS
+# Health OS
 
 > ðŸŒ [English](./README.en.md) Â· **PortuguÃªs**
 
@@ -335,4 +335,4 @@ Estes sÃ£o dados sensÃ­veis. O projeto Supabase Ã© privado e trancado (ser
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto adaptado da comunidade ARCKHÉ TDS - Marca Arckhe
