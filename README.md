@@ -1,40 +1,40 @@
 # Health OS
 
-> ðŸŒ [English](./README.en.md) Â· **PortuguÃªs**
+> ê°Å¸ÅÂ [English](./README.en.md) êÂ· **PortuguêÂªs**
 
-Um blueprint completo e pronto para uso de um **coach de saÃºde pessoal com IA**: um agente no Telegram que lembra de tudo no seu prÃ³prio banco de dados Supabase, lÃª seu wearable (WHOOP) pela API oficial, faz uma revisÃ£o matinal guiada pela recuperaÃ§Ã£o e fundamenta cada resposta nos seus exames de sangue, genÃ©tica, composiÃ§Ã£o corporal e metas reais.
+Um blueprint completo e pronto para uso de um **coach de saêÂºde pessoal com IA**: um agente no Telegram que lembra de tudo no seu prêÂ³prio banco de dados Supabase, lêÂª seu wearable (WHOOP) pela API oficial, faz uma revisêÂ£o matinal guiada pela recuperaêÂ§êÂ£o e fundamenta cada resposta nos seus exames de sangue, genêÂ©tica, composiêÂ§êÂ£o corporal e metas reais.
 
-Clone, aponte para o seu prÃ³prio projeto Supabase e token de bot, percorra o checklist abaixo e vocÃª terÃ¡ um coach que revisa o dia anterior, lÃª a recuperaÃ§Ã£o da Ãºltima noite e te diz se hoje Ã© dia de avanÃ§ar ou recuar.
+Clone, aponte para o seu prêÂ³prio projeto Supabase e token de bot, percorra o checklist abaixo e vocêÂª terêÂ¡ um coach que revisa o dia anterior, lêÂª a recuperaêÂ§êÂ£o da êÂºltima noite e te diz se hoje êÂ© dia de avanêÂ§ar ou recuar.
 
-> âš ï¸ **NÃ£o Ã© aconselhamento mÃ©dico.** Isto Ã© um blueprint de software, nÃ£o orientaÃ§Ã£o de saÃºde. Tudo aqui Ã© simplesmente o que funcionou para uma pessoa que consultou seus mÃ©dicos a cada passo. NÃ£o Ã© uma prescriÃ§Ã£o, diagnÃ³stico ou recomendaÃ§Ã£o para vocÃª. Converse com profissionais de saÃºde qualificados antes de mudar qualquer coisa nos seus exames, suplementos, treino ou dieta. O coach de IA pode errar ou alucinar, entÃ£o trate qualquer coisa que ele sugerir como uma pergunta para levar ao seu mÃ©dico, nunca como uma instruÃ§Ã£o a seguir.
+> ê¢Å¡Â ê¯Â¸Â **NêÂ£o êÂ© aconselhamento mêÂ©dico.** Isto êÂ© um blueprint de software, nêÂ£o orientaêÂ§êÂ£o de saêÂºde. Tudo aqui êÂ© simplesmente o que funcionou para uma pessoa que consultou seus mêÂ©dicos a cada passo. NêÂ£o êÂ© uma prescriêÂ§êÂ£o, diagnêÂ³stico ou recomendaêÂ§êÂ£o para vocêÂª. Converse com profissionais de saêÂºde qualificados antes de mudar qualquer coisa nos seus exames, suplementos, treino ou dieta. O coach de IA pode errar ou alucinar, entêÂ£o trate qualquer coisa que ele sugerir como uma pergunta para levar ao seu mêÂ©dico, nunca como uma instruêÂ§êÂ£o a seguir.
 
 ![Mapa do sistema Health OS](./docs/health-os-schematic.png)
 
-> Tudo neste repositÃ³rio Ã© genÃ©rico ou um exemplo. NÃ£o contÃ©m **nenhuma informaÃ§Ã£o pessoal de saÃºde**. Traga seus prÃ³prios dados, bot e projeto Supabase. Mantenha o seu `CLAUDE.md` preenchido, seus valores de seed e seu `~/.env` fora do controle de versÃ£o.
+> Tudo neste repositêÂ³rio êÂ© genêÂ©rico ou um exemplo. NêÂ£o contêÂ©m **nenhuma informaêÂ§êÂ£o pessoal de saêÂºde**. Traga seus prêÂ³prios dados, bot e projeto Supabase. Mantenha o seu `CLAUDE.md` preenchido, seus valores de seed e seu `~/.env` fora do controle de versêÂ£o.
 
 ---
 
-## O que vocÃª recebe
+## O que vocêÂª recebe
 
-- **Um coach de saÃºde no Telegram** fundamentado nos seus dados, nÃ£o em conselhos genÃ©ricos.
-- **Seu prÃ³prio banco de dados Supabase** (schema completo em `agent/supabase/migrations/`): alimentaÃ§Ã£o, treinos, pesagens, composiÃ§Ã£o corporal, cafeÃ­na, suplementos, sinais vitais, exames, check-ins diÃ¡rios, metas, contexto, alÃ©m de memÃ³ria semÃ¢ntica das mensagens.
-- **Um blueprint de conexÃ£o com o WHOOP** de ponta a ponta: app OAuth, o redirect/callback, o sync diÃ¡rio, o mapeamento JSON-para-banco e os dois detalhes de produÃ§Ã£o que pegam todo mundo (user-agent do Cloudflare, rotaÃ§Ã£o do refresh token).
-- **Uma revisÃ£o matinal guiada pela recuperaÃ§Ã£o** que liga a comida/cafeÃ­na/treino de ontem a como vocÃª recuperou, e condiciona o plano de hoje a esse nÃºmero.
+- **Um coach de saêÂºde no Telegram** fundamentado nos seus dados, nêÂ£o em conselhos genêÂ©ricos.
+- **Seu prêÂ³prio banco de dados Supabase** (schema completo em `agent/supabase/migrations/`): alimentaêÂ§êÂ£o, treinos, pesagens, composiêÂ§êÂ£o corporal, cafeêÂ­na, suplementos, sinais vitais, exames, check-ins diêÂ¡rios, metas, contexto, alêÂ©m de memêÂ³ria semêÂ¢ntica das mensagens.
+- **Um blueprint de conexêÂ£o com o WHOOP** de ponta a ponta: app OAuth, o redirect/callback, o sync diêÂ¡rio, o mapeamento JSON-para-banco e os dois detalhes de produêÂ§êÂ£o que pegam todo mundo (user-agent do Cloudflare, rotaêÂ§êÂ£o do refresh token).
+- **Uma revisêÂ£o matinal guiada pela recuperaêÂ§êÂ£o** que liga a comida/cafeêÂ­na/treino de ontem a como vocêÂª recuperou, e condiciona o plano de hoje a esse nêÂºmero.
 - **Fluxos com foto** (comida -> macros, exame escaneado -> marcadores, foto do corpo -> treino).
 - **O dashboard ao vivo** (`agent/dashboard/`): exatamente o visual dark, lendo direto do Supabase.
 - **Todos os diagramas** gerados para explicar o sistema, embutidos ao longo do texto.
 
 ## Um dia na vida
 
-Um dia tÃ­pico, todo no Telegram. Exemplo ilustrativo, nÃ£o sÃ£o nÃºmeros reais, e nÃ£o Ã© aconselhamento.
+Um dia têÂ­pico, todo no Telegram. Exemplo ilustrativo, nêÂ£o sêÂ£o nêÂºmeros reais, e nêÂ£o êÂ© aconselhamento.
 
-- **07:00** dispara o check-in matinal: "RecuperaÃ§Ã£o 71% (verde), dormiu 7h20m, HRV 64, FC de repouso 52. A proteÃ­na de ontem bateu a meta e a cafeÃ­na foi cedo e moderada, essa rodada limpa Ã© o motivo de vocÃª estar verde. Hoje Ã© dia de avanÃ§ar, coloque os carboidratos em torno do treino. Peso desta manhÃ£? Alguma PA?"
-- **08:30** vocÃª fotografa o cafÃ© da manhÃ£: "~38g de proteÃ­na, baixa gordura saturada, registrado." (grava uma linha em `food_log`)
-- **13:00** vocÃª pergunta "cafÃ© agora?": "VocÃª estÃ¡ verde e ainda Ã© cedo, tudo bem, mantenha abaixo do seu teto e corte no meio da tarde."
-- **19:00** "bife e uma taÃ§a de vinho": registrado; o coach observa que o Ã¡lcool pode prejudicar a recuperaÃ§Ã£o desta noite.
-- **Na manhÃ£ seguinte** o ciclo se fecha: "RecuperaÃ§Ã£o caiu para 48% Ã¢mbar, o vinho e a refeiÃ§Ã£o tardia sÃ£o a causa provÃ¡vel. Pegue leve hoje, aposte em proteÃ­na, fibra e hidrataÃ§Ã£o."
+- **07:00** dispara o check-in matinal: "RecuperaêÂ§êÂ£o 71% (verde), dormiu 7h20m, HRV 64, FC de repouso 52. A proteêÂ­na de ontem bateu a meta e a cafeêÂ­na foi cedo e moderada, essa rodada limpa êÂ© o motivo de vocêÂª estar verde. Hoje êÂ© dia de avanêÂ§ar, coloque os carboidratos em torno do treino. Peso desta manhêÂ£? Alguma PA?"
+- **08:30** vocêÂª fotografa o cafêÂ© da manhêÂ£: "~38g de proteêÂ­na, baixa gordura saturada, registrado." (grava uma linha em `food_log`)
+- **13:00** vocêÂª pergunta "cafêÂ© agora?": "VocêÂª estêÂ¡ verde e ainda êÂ© cedo, tudo bem, mantenha abaixo do seu teto e corte no meio da tarde."
+- **19:00** "bife e uma taêÂ§a de vinho": registrado; o coach observa que o êÂ¡lcool pode prejudicar a recuperaêÂ§êÂ£o desta noite.
+- **Na manhêÂ£ seguinte** o ciclo se fecha: "RecuperaêÂ§êÂ£o caiu para 48% êÂ¢mbar, o vinho e a refeiêÂ§êÂ£o tardia sêÂ£o a causa provêÂ¡vel. Pegue leve hoje, aposte em proteêÂ­na, fibra e hidrataêÂ§êÂ£o."
 
-Cada nÃºmero acima Ã© ilustrativo. As respostas do seu coach sÃ£o tÃ£o boas quanto o perfil que vocÃª dÃ¡ a ele, e devem sempre ser verificadas com o seu mÃ©dico.
+Cada nêÂºmero acima êÂ© ilustrativo. As respostas do seu coach sêÂ£o têÂ£o boas quanto o perfil que vocêÂª dêÂ¡ a ele, e devem sempre ser verificadas com o seu mêÂ©dico.
 
 ---
 
@@ -42,139 +42,139 @@ Cada nÃºmero acima Ã© ilustrativo. As respostas do seu coach sÃ£o tÃ£o b
 
 ## Arquitetura
 
-O agente lÃª um **snapshot da sessÃ£o** compacto no inÃ­cio de cada turno (tendÃªncia de peso, ingestÃ£o de hoje, PA, recuperaÃ§Ã£o da Ãºltima noite, o padrÃ£o de sono dos 7 dias, metas), entÃ£o sempre responde a partir do contexto atual. Os dados entram a partir do wearable, das fotos de comida e dos registros manuais para o Supabase; o coach raciocina sobre eles, fundamentado nos seus exames e genÃ©tica; e entrega a revisÃ£o matinal, o dashboard, conselhos com fonte citada e cronogramas de suplementos.
+O agente lêÂª um **snapshot da sessêÂ£o** compacto no inêÂ­cio de cada turno (tendêÂªncia de peso, ingestêÂ£o de hoje, PA, recuperaêÂ§êÂ£o da êÂºltima noite, o padrêÂ£o de sono dos 7 dias, metas), entêÂ£o sempre responde a partir do contexto atual. Os dados entram a partir do wearable, das fotos de comida e dos registros manuais para o Supabase; o coach raciocina sobre eles, fundamentado nos seus exames e genêÂ©tica; e entrega a revisêÂ£o matinal, o dashboard, conselhos com fonte citada e cronogramas de suplementos.
 
 ![Modelo de dados do Health OS](./docs/health-os-data-model.png)
 
-A revisÃ£o matinal guiada pela recuperaÃ§Ã£o que o coach executa todo dia:
+A revisêÂ£o matinal guiada pela recuperaêÂ§êÂ£o que o coach executa todo dia:
 
-![A revisÃ£o matinal guiada pela recuperaÃ§Ã£o](./docs/health-os-morning-review.png)
+![A revisêÂ£o matinal guiada pela recuperaêÂ§êÂ£o](./docs/health-os-morning-review.png)
 
-Veja o mapa completo acima. A estrutura do repositÃ³rio:
+Veja o mapa completo acima. A estrutura do repositêÂ³rio:
 
 ```
 health-os-private/
-â”œâ”€â”€ README.md                  â† vocÃª estÃ¡ aqui (visÃ£o geral + o checklist de testes)
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ BUILD_GUIDE.md         â† build passo a passo, de ponta a ponta
-â”‚   â”œâ”€â”€ health-os-schematic.png
-â”‚   â”œâ”€â”€ whoop-1-setup.png
-â”‚   â””â”€â”€ whoop-2-data.png
-â””â”€â”€ agent/                     â† o agente autocontido e higienizado
-    â”œâ”€â”€ CLAUDE.md              â† o cÃ©rebro do coach (template, preencha seu perfil)
-    â”œâ”€â”€ agent.yaml.example     â† config do bot + slash commands
-    â”œâ”€â”€ AGENTS.md
-    â”œâ”€â”€ scripts/               â† estado, memÃ³ria, db, WHOOP, suplementos, conselhos, ...
-    â”œâ”€â”€ supabase/migrations/   â† o schema completo + seed de exemplo
-    â””â”€â”€ dashboard/             â† o dashboard web ao vivo (pÃ¡gina + camada de dados + rotas)
+ê¢âÅê¢ââ¬ê¢ââ¬ README.md                  ê¢â Â vocêÂª estêÂ¡ aqui (visêÂ£o geral + o checklist de testes)
+ê¢âÅê¢ââ¬ê¢ââ¬ docs/
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ BUILD_GUIDE.md         ê¢â Â build passo a passo, de ponta a ponta
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ health-os-schematic.png
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ whoop-1-setup.png
+ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ whoop-2-data.png
+ê¢ââê¢ââ¬ê¢ââ¬ agent/                     ê¢â Â o agente autocontido e higienizado
+    ê¢âÅê¢ââ¬ê¢ââ¬ CLAUDE.md              ê¢â Â o cêÂ©rebro do coach (template, preencha seu perfil)
+    ê¢âÅê¢ââ¬ê¢ââ¬ agent.yaml.example     ê¢â Â config do bot + slash commands
+    ê¢âÅê¢ââ¬ê¢ââ¬ AGENTS.md
+    ê¢âÅê¢ââ¬ê¢ââ¬ scripts/               ê¢â Â estado, memêÂ³ria, db, WHOOP, suplementos, conselhos, ...
+    ê¢âÅê¢ââ¬ê¢ââ¬ supabase/migrations/   ê¢â Â o schema completo + seed de exemplo
+    ê¢ââê¢ââ¬ê¢ââ¬ dashboard/             ê¢â Â o dashboard web ao vivo (pêÂ¡gina + camada de dados + rotas)
 ```
 
 ---
 
-## A conexÃ£o com o WHOOP (o blueprint principal)
+## A conexêÂ£o com o WHOOP (o blueprint principal)
 
-### ConfiguraÃ§Ã£o Ãºnica
-![Fluxo de configuraÃ§Ã£o do WHOOP](./docs/whoop-1-setup.png)
+### ConfiguraêÂ§êÂ£o êÂºnica
+![Fluxo de configuraêÂ§êÂ£o do WHOOP](./docs/whoop-1-setup.png)
 
-### Caminho dos dados: JSON da API atÃ© o coach
+### Caminho dos dados: JSON da API atêÂ© o coach
 ![Caminho dos dados do WHOOP](./docs/whoop-2-data.png)
 
-Walkthrough completo em [`docs/BUILD_GUIDE.md`](./docs/BUILD_GUIDE.md). A versÃ£o curta: crie um app WHOOP, registre `https://<seu-host>/whoop/callback`, habilite `read:recovery read:sleep read:cycles offline`, autorize uma vez, e um cron diÃ¡rio (`agent/scripts/whoop-sync.py`) puxa recuperaÃ§Ã£o + sono para a tabela `vitals`. Ele rotaciona o refresh token a cada execuÃ§Ã£o e envia um user-agent de navegador (o Cloudflare bane o padrÃ£o do Python).
+Walkthrough completo em [`docs/BUILD_GUIDE.md`](./docs/BUILD_GUIDE.md). A versêÂ£o curta: crie um app WHOOP, registre `https://<seu-host>/whoop/callback`, habilite `read:recovery read:sleep read:cycles offline`, autorize uma vez, e um cron diêÂ¡rio (`agent/scripts/whoop-sync.py`) puxa recuperaêÂ§êÂ£o + sono para a tabela `vitals`. Ele rotaciona o refresh token a cada execuêÂ§êÂ£o e envia um user-agent de navegador (o Cloudflare bane o padrêÂ£o do Python).
 
 ---
 
-## VariÃ¡veis de ambiente
+## VariêÂ¡veis de ambiente
 
-Todo segredo vive em `~/.env` (seu diretÃ³rio home, nunca um `.env` de projeto, nunca commitado):
+Todo segredo vive em `~/.env` (seu diretêÂ³rio home, nunca um `.env` de projeto, nunca commitado):
 
-| VariÃ¡vel | Finalidade |
+| VariêÂ¡vel | Finalidade |
 |---|---|
 | `HEALTH_BOT_TOKEN` | Token do bot do Telegram (do @BotFather) |
 | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Acesso ao DB no lado do servidor (ignora o RLS) |
-| `SUPABASE_ANON_KEY` | Chave pÃºblica (com RLS, nÃ£o lÃª nada) |
+| `SUPABASE_ANON_KEY` | Chave pêÂºblica (com RLS, nêÂ£o lêÂª nada) |
 | `SUPABASE_DB_PASSWORD` | Para as migrations do CLI `supabase` |
-| `OPENAI_API_KEY` | Embeddings para a memÃ³ria semÃ¢ntica |
-| `GOOGLE_API_KEY` | VisÃ£o para fotos de comida/exames + clipes de treino (Gemini) |
+| `OPENAI_API_KEY` | Embeddings para a memêÂ³ria semêÂ¢ntica |
+| `GOOGLE_API_KEY` | VisêÂ£o para fotos de comida/exames + clipes de treino (Gemini) |
 | `DASHBOARD_TOKEN` | Protege o dashboard web |
 | `WHOOP_CLIENT_ID`, `WHOOP_CLIENT_SECRET` | Credenciais do seu app WHOOP |
 | `WHOOP_REFRESH_TOKEN` | Escrito pelo callback OAuth, rotacionado a cada sync |
 
 ---
 
-## InÃ­cio rÃ¡pido
+## InêÂ­cio rêÂ¡pido
 
-1. Provisione um projeto Supabase privado; faÃ§a o push de `agent/supabase/migrations/`.
+1. Provisione um projeto Supabase privado; faêÂ§a o push de `agent/supabase/migrations/`.
 2. Crie um bucket de storage privado `health-assets`.
 3. Preencha `~/.env` (chaves do Supabase, `OPENAI_API_KEY`, `GOOGLE_API_KEY`, seu `HEALTH_BOT_TOKEN` e `WHOOP_CLIENT_ID/SECRET`).
 4. Crie um bot do Telegram via @BotFather; defina `telegram_bot_token_env` em `agent.yaml`.
-5. Copie `CLAUDE.md` e preencha com o seu prÃ³prio perfil.
-6. Conecte o WHOOP (OAuth Ãºnico). Agende o sync + o check-in matinal.
+5. Copie `CLAUDE.md` e preencha com o seu prêÂ³prio perfil.
+6. Conecte o WHOOP (OAuth êÂºnico). Agende o sync + o check-in matinal.
 
 Detalhes completos: [`docs/BUILD_GUIDE.md`](./docs/BUILD_GUIDE.md).
 
 ---
 
-## Checklist de validaÃ§Ã£o
+## Checklist de validaêÂ§êÂ£o
 
-Trabalhe de cima para baixo. Marque cada caixa assim que verificar pessoalmente no seu prÃ³prio setup.
+Trabalhe de cima para baixo. Marque cada caixa assim que verificar pessoalmente no seu prêÂ³prio setup.
 
 ### Supabase + schema
-- [ ] Projeto Supabase privado provisionado em uma regiÃ£o apropriada
-- [ ] ExtensÃ£o `pgvector` habilitada (a migration `0001_init.sql` faz isso)
+- [ ] Projeto Supabase privado provisionado em uma regiêÂ£o apropriada
+- [ ] ExtensêÂ£o `pgvector` habilitada (a migration `0001_init.sql` faz isso)
 - [ ] Todas as migrations aplicadas; todas as 14 tabelas existem
-- [ ] RLS habilitado em todas as tabelas, sem policies (a chave anon nÃ£o lÃª nada)
+- [ ] RLS habilitado em todas as tabelas, sem policies (a chave anon nêÂ£o lêÂª nada)
 - [ ] Bucket de storage privado `health-assets` criado
-- [ ] Seed de exemplo substituÃ­do pelas suas prÃ³prias metas + contexto (`0002_seed_example.sql`)
+- [ ] Seed de exemplo substituêÂ­do pelas suas prêÂ³prias metas + contexto (`0002_seed_example.sql`)
 - [ ] `scripts/db.py select goals` retorna as suas linhas
 
 ### Agente + Telegram
 - [ ] Bot criado via @BotFather, token em `~/.env`
 - [ ] O agente sobe e responde a uma mensagem comum no Telegram
 - [ ] Slash commands aparecem no menu "/" (`/checkin`, `/today`, `/sofar`, `/newday`, `/supplements`, `/advice`)
-- [ ] `CLAUDE.md` preenchido com o seu perfil real (meta, exames de sangue, genÃ©tica, restriÃ§Ãµes)
-- [ ] O snapshot do `state.py` imprime seu peso, ingestÃ£o e metas
+- [ ] `CLAUDE.md` preenchido com o seu perfil real (meta, exames de sangue, genêÂ©tica, restriêÂ§êÂµes)
+- [ ] O snapshot do `state.py` imprime seu peso, ingestêÂ£o e metas
 
 ### Registro (logging)
-- [ ] Uma foto de comida Ã© lida e gravada em `food_log` com macros + flags
+- [ ] Uma foto de comida êÂ© lida e gravada em `food_log` com macros + flags
 - [ ] Uma mensagem de peso grava uma linha em `weigh_ins`
-- [ ] Uma mensagem de treino / cafeÃ­na / suplemento grava a sua linha
+- [ ] Uma mensagem de treino / cafeêÂ­na / suplemento grava a sua linha
 - [ ] Uma leitura de PA grava uma linha em `vitals`
 - [ ] Um escaneamento de exame extrai marcadores para `lab_results`
-- [ ] A recuperaÃ§Ã£o semÃ¢ntica (`mem.py recall`) retorna mensagens passadas relevantes
+- [ ] A recuperaêÂ§êÂ£o semêÂ¢ntica (`mem.py recall`) retorna mensagens passadas relevantes
 
 ### WHOOP
 - [ ] App de desenvolvedor WHOOP criado; escopos habilitados
 - [ ] URI de redirect registrada exatamente e salva
-- [ ] OAuth Ãºnico concluÃ­do; `WHOOP_REFRESH_TOKEN` escrito em `~/.env`
+- [ ] OAuth êÂºnico concluêÂ­do; `WHOOP_REFRESH_TOKEN` escrito em `~/.env`
 - [ ] `whoop-sync.py` roda e grava `recovery_pct`, `hrv_ms`, `resting_hr`, `sleep_hours`
-- [ ] Rodar o sync de novo Ã© idempotente (sem linhas duplicadas para um dia)
-- [ ] O cron estÃ¡ agendado e dispara de manhÃ£
-- [ ] RotaÃ§Ã£o do token verificada (uma segunda execuÃ§Ã£o ainda funciona, sem `invalid_grant`)
+- [ ] Rodar o sync de novo êÂ© idempotente (sem linhas duplicadas para um dia)
+- [ ] O cron estêÂ¡ agendado e dispara de manhêÂ£
+- [ ] RotaêÂ§êÂ£o do token verificada (uma segunda execuêÂ§êÂ£o ainda funciona, sem `invalid_grant`)
 - [ ] User-agent de navegador confirmado (sem erro 1010 do Cloudflare)
 
 ### Comportamento de coaching
-- [ ] O check-in matinal dispara e abre com a recuperaÃ§Ã£o da Ãºltima noite
-- [ ] O check-in liga as escolhas de ontem ao nÃºmero da recuperaÃ§Ã£o
-- [ ] O plano de hoje Ã© visivelmente condicionado Ã  recuperaÃ§Ã£o (verde = avanÃ§ar, vermelho = pegar leve)
-- [ ] Um "devo comer isso dado como dormi" sob demanda puxa a recuperaÃ§Ã£o e lidera com ela
-- [ ] `coach_summary` registra a recuperaÃ§Ã£o + a sua causa (o histÃ³rico se acumula)
-- [ ] A tendÃªncia de sono/recuperaÃ§Ã£o dos 7 dias aparece no snapshot
+- [ ] O check-in matinal dispara e abre com a recuperaêÂ§êÂ£o da êÂºltima noite
+- [ ] O check-in liga as escolhas de ontem ao nêÂºmero da recuperaêÂ§êÂ£o
+- [ ] O plano de hoje êÂ© visivelmente condicionado êÂ  recuperaêÂ§êÂ£o (verde = avanêÂ§ar, vermelho = pegar leve)
+- [ ] Um "devo comer isso dado como dormi" sob demanda puxa a recuperaêÂ§êÂ£o e lidera com ela
+- [ ] `coach_summary` registra a recuperaêÂ§êÂ£o + a sua causa (o histêÂ³rico se acumula)
+- [ ] A tendêÂªncia de sono/recuperaêÂ§êÂ£o dos 7 dias aparece no snapshot
 
 ### Opcional
-- [ ] Dashboard de tendÃªncias ao vivo acessÃ­vel e mostrando o card de Sono & RecuperaÃ§Ã£o
-- [ ] GeraÃ§Ã£o do clipe de demonstraÃ§Ã£o de treino funciona (`exercise_clip.py`)
+- [ ] Dashboard de tendêÂªncias ao vivo acessêÂ­vel e mostrando o card de Sono & RecuperaêÂ§êÂ£o
+- [ ] GeraêÂ§êÂ£o do clipe de demonstraêÂ§êÂ£o de treino funciona (`exercise_clip.py`)
 - [ ] O RAG de conselhos de influenciadores retorna dicas com fonte citada, reconciliadas com os seus dados
 
 ---
 
-## O painel em torno do qual este sistema Ã© construÃ­do
+## O painel em torno do qual este sistema êÂ© construêÂ­do
 
-O coach Ã© mais Ãºtil quando fundamentado em uma linha de base abrangente. Este Ã© o conjunto completo de **marcadores de sangue** e **SNPs de DNA** que o design acompanha, o mesmo painel sobre o qual o schema, as risk flags e as metas sÃ£o modelados. Uma caixa por exame, para vocÃª ir marcando conforme os solicita. Apenas os nomes, sem valores ou genÃ³tipos; os seus prÃ³prios resultados vivem nas suas linhas privadas de `lab_results` e no seu `CLAUDE.md` preenchido.
+O coach êÂ© mais êÂºtil quando fundamentado em uma linha de base abrangente. Este êÂ© o conjunto completo de **marcadores de sangue** e **SNPs de DNA** que o design acompanha, o mesmo painel sobre o qual o schema, as risk flags e as metas sêÂ£o modelados. Uma caixa por exame, para vocêÂª ir marcando conforme os solicita. Apenas os nomes, sem valores ou genêÂ³tipos; os seus prêÂ³prios resultados vivem nas suas linhas privadas de `lab_results` e no seu `CLAUDE.md` preenchido.
 
 ### Marcadores de sangue
 
-**CardiometabÃ³licos**
+**CardiometabêÂ³licos**
 - [ ] LDL-C
 - [ ] ApoB
 - [ ] ApoA-1
@@ -182,41 +182,41 @@ O coach Ã© mais Ãºtil quando fundamentado em uma linha de base abrangente. E
 - [ ] hs-CRP
 - [ ] HOMA-IR (glicose de jejum + insulina)
 
-**HormÃ´nios**
+**HormêÂ´nios**
 - [ ] Testosterona, total
 - [ ] Testosterona, livre
 - [ ] SHBG
 - [ ] Estradiol
 - [ ] DHEA-S
 - [ ] Pregnenolona
-- [ ] Cortisol (manhÃ£)
+- [ ] Cortisol (manhêÂ£)
 
 **Tireoide**
 - [ ] T3 reverso
 - [ ] Painel tireoidiano (TSH, T3 livre, T4 livre)
 
-**FÃ­gado**
+**FêÂ­gado**
 - [ ] ALT
 - [ ] AST
 
-**MetilaÃ§Ã£o**
-- [ ] HomocisteÃ­na
+**MetilaêÂ§êÂ£o**
+- [ ] HomocisteêÂ­na
 
 **Vitaminas + minerais**
 - [ ] Vitamina D (25-OH)
-- [ ] MagnÃ©sio
+- [ ] MagnêÂ©sio
 - [ ] Zinco
 - [ ] Cobre
-- [ ] SelÃªnio
+- [ ] SelêÂªnio
 
 **Base (foundation)**
-- [ ] Painel lipÃ­dico completo
+- [ ] Painel lipêÂ­dico completo
 - [ ] Hemograma completo (CBC)
-- [ ] Painel metabÃ³lico abrangente
+- [ ] Painel metabêÂ³lico abrangente
 
 ### SNPs de DNA
 
-**LipÃ­dios + cardiovascular**
+**LipêÂ­dios + cardiovascular**
 - [ ] APOE
 - [ ] LPA
 - [ ] PCSK9
@@ -225,7 +225,7 @@ O coach Ã© mais Ãºtil quando fundamentado em uma linha de base abrangente. E
 - [ ] AGT
 - [ ] NOS3 (eNOS)
 
-**MetilaÃ§Ã£o / vitaminas do complexo B**
+**MetilaêÂ§êÂ£o / vitaminas do complexo B**
 - [ ] MTHFR
 - [ ] MTHFD1
 - [ ] MTR
@@ -237,7 +237,7 @@ O coach Ã© mais Ãºtil quando fundamentado em uma linha de base abrangente. E
 - [ ] GSTT1
 - [ ] GSTP1
 
-**CafeÃ­na + neurotransmissores**
+**CafeêÂ­na + neurotransmissores**
 - [ ] COMT
 - [ ] CYP1A2
 
@@ -246,12 +246,12 @@ O coach Ã© mais Ãºtil quando fundamentado em uma linha de base abrangente. E
 - [ ] CYP2R1
 - [ ] GC
 
-**MetabÃ³lico / peso corporal**
+**MetabêÂ³lico / peso corporal**
 - [ ] FTO
 - [ ] PPARG
 - [ ] TCF7L2
 
-**InflamaÃ§Ã£o / antioxidante**
+**InflamaêÂ§êÂ£o / antioxidante**
 - [ ] TNF
 - [ ] SOD2
 - [ ] GPX1
@@ -260,79 +260,79 @@ O coach Ã© mais Ãºtil quando fundamentado em uma linha de base abrangente. E
 - [ ] HFE (manejo do ferro)
 - [ ] TAS2R38 (paladar / sensibilidade ao amargo)
 
-Cada marcador ou SNP mapeia para uma risk flag, um suplemento ou uma meta no schema. Ã‰ assim que o coach dÃ¡ conselhos cientes do mecanismo em vez de dicas genÃ©ricas.
+Cada marcador ou SNP mapeia para uma risk flag, um suplemento ou uma meta no schema. êâ° assim que o coach dêÂ¡ conselhos cientes do mecanismo em vez de dicas genêÂ©ricas.
 
 ---
 
-## Por que Ã© construÃ­do assim
+## Por que êÂ© construêÂ­do assim
 
-- **EspecÃ­fico ganha do genÃ©rico.** Um coach fundamentado nos seus exames, genÃ©tica e metas reais dÃ¡ conselhos cientes do mecanismo; um bot genÃ©rico dÃ¡ platitudes. Todo o design forÃ§a a especificidade.
-- **A memÃ³ria Ã© o produto.** Tudo Ã© gravado em linhas estruturadas, entÃ£o o coach conhece todo o seu histÃ³rico e consegue enxergar padrÃµes ao longo de semanas, nÃ£o sÃ³ reagir Ã  Ãºltima mensagem.
-- **A recuperaÃ§Ã£o Ã© a espinha do dia.** Abrir cada dia com como vocÃª de fato recuperou, e entÃ£o ligar isso ao que vocÃª fez, te ensina as suas prÃ³prias alavancas.
-- **Os dados do dono sempre vencem.** Qualquer dica externa Ã© reconciliada com os seus prÃ³prios nÃºmeros.
-- **Trancado por padrÃ£o.** Projeto privado, service-role no lado do servidor, segredos em `~/.env`, fora do git.
-- **NÃ£o Ã© um mÃ©dico.** Ã‰ uma ferramenta de acompanhamento e raciocÃ­nio que te encaminha a profissionais de verdade para qualquer coisa clÃ­nica.
+- **EspecêÂ­fico ganha do genêÂ©rico.** Um coach fundamentado nos seus exames, genêÂ©tica e metas reais dêÂ¡ conselhos cientes do mecanismo; um bot genêÂ©rico dêÂ¡ platitudes. Todo o design forêÂ§a a especificidade.
+- **A memêÂ³ria êÂ© o produto.** Tudo êÂ© gravado em linhas estruturadas, entêÂ£o o coach conhece todo o seu histêÂ³rico e consegue enxergar padrêÂµes ao longo de semanas, nêÂ£o sêÂ³ reagir êÂ  êÂºltima mensagem.
+- **A recuperaêÂ§êÂ£o êÂ© a espinha do dia.** Abrir cada dia com como vocêÂª de fato recuperou, e entêÂ£o ligar isso ao que vocêÂª fez, te ensina as suas prêÂ³prias alavancas.
+- **Os dados do dono sempre vencem.** Qualquer dica externa êÂ© reconciliada com os seus prêÂ³prios nêÂºmeros.
+- **Trancado por padrêÂ£o.** Projeto privado, service-role no lado do servidor, segredos em `~/.env`, fora do git.
+- **NêÂ£o êÂ© um mêÂ©dico.** êâ° uma ferramenta de acompanhamento e raciocêÂ­nio que te encaminha a profissionais de verdade para qualquer coisa clêÂ­nica.
 
 ---
 
 ## FAQ
 
-**Isto Ã© aconselhamento mÃ©dico?** NÃ£o, veja "Importante: nÃ£o Ã© aconselhamento mÃ©dico" acima. Ã‰ um blueprint de software; verifique tudo com os seus prÃ³prios mÃ©dicos.
+**Isto êÂ© aconselhamento mêÂ©dico?** NêÂ£o, veja "Importante: nêÂ£o êÂ© aconselhamento mêÂ©dico" acima. êâ° um blueprint de software; verifique tudo com os seus prêÂ³prios mêÂ©dicos.
 
-**Eu preciso de um WHOOP?** NÃ£o. O WHOOP Ã© o exemplo trabalhado, mas o mesmo padrÃ£o de OAuth + sync diÃ¡rio serve para Oura, Garmin, Fitbit ou registro manual. O coach e o dashboard funcionam com o que quer que chegue na tabela `vitals`.
+**Eu preciso de um WHOOP?** NêÂ£o. O WHOOP êÂ© o exemplo trabalhado, mas o mesmo padrêÂ£o de OAuth + sync diêÂ¡rio serve para Oura, Garmin, Fitbit ou registro manual. O coach e o dashboard funcionam com o que quer que chegue na tabela `vitals`.
 
-**Quanto custa rodar?** O tier gratuito do Supabase dÃ¡ conta de uma pessoa. VocÃª paga pelas chamadas ao LLM, embeddings (centavos) e a visÃ£o do Gemini para fotos. A API do WHOOP Ã© gratuita com uma assinatura.
+**Quanto custa rodar?** O tier gratuito do Supabase dêÂ¡ conta de uma pessoa. VocêÂª paga pelas chamadas ao LLM, embeddings (centavos) e a visêÂ£o do Gemini para fotos. A API do WHOOP êÂ© gratuita com uma assinatura.
 
-**Onde meus dados ficam?** No seu prÃ³prio projeto Supabase privado, trancado (service-role no lado do servidor, RLS ligado sem policies). Nada sai exceto as chamadas ao LLM que vocÃª escolher fazer.
+**Onde meus dados ficam?** No seu prêÂ³prio projeto Supabase privado, trancado (service-role no lado do servidor, RLS ligado sem policies). Nada sai exceto as chamadas ao LLM que vocêÂª escolher fazer.
 
-**Pode diagnosticar ou mudar minha medicaÃ§Ã£o?** NÃ£o, e ele Ã© explicitamente instruÃ­do a nÃ£o fazer isso. Ele sinaliza preocupaÃ§Ãµes clÃ­nicas em direÃ§Ã£o a um mÃ©dico e nunca toca em medicaÃ§Ãµes.
+**Pode diagnosticar ou mudar minha medicaêÂ§êÂ£o?** NêÂ£o, e ele êÂ© explicitamente instruêÂ­do a nêÂ£o fazer isso. Ele sinaliza preocupaêÂ§êÂµes clêÂ­nicas em direêÂ§êÂ£o a um mêÂ©dico e nunca toca em medicaêÂ§êÂµes.
 
-**QuÃ£o precisos sÃ£o os macros das fotos de comida?** SÃ£o estimativas de visÃ£o, boas para acompanhar tendÃªncias, nÃ£o um substituto para pesar a comida. O coach avisa quando estÃ¡ chutando, e vocÃª ainda deve passar qualquer coisa que importe por um profissional.
-
----
-
-## Importante: nÃ£o Ã© aconselhamento mÃ©dico
-
-Este repositÃ³rio Ã© um **blueprint de software** para construir um assistente pessoal de acompanhamento de saÃºde. **NÃ£o** Ã© aconselhamento mÃ©dico, nutricional ou de fitness, e nada nele Ã© uma recomendaÃ§Ã£o para vocÃª.
-
-- **Ã‰ a experiÃªncia de uma pessoa.** Cada meta, marcador, suplemento e hÃ¡bito referenciado aqui Ã© um exemplo do que funcionou para o autor, que trabalhou com mÃ©dicos qualificados a cada passo. A sua fisiologia, exames e riscos sÃ£o diferentes.
-- **Consulte profissionais, sempre.** Antes de agir sobre qualquer valor, painel, suplemento ou plano, converse com o seu mÃ©dico e os especialistas pertinentes, e tenha os seus prÃ³prios exames interpretados pelos seus prÃ³prios profissionais, a cada passo do caminho.
-- **A IA pode alucinar.** O coach Ã© um modelo de linguagem grande. Ele pode estar confiantemente errado, perder contexto ou inventar detalhes. Trate cada recomendaÃ§Ã£o que ele produzir como um gatilho para verificar com um mÃ©dico, nÃ£o como direÃ§Ã£o a seguir. Passe as sugestÃµes da IA por profissionais de verdade, exatamente como o autor fez.
-- **As decisÃµes sobre a sua saÃºde sÃ£o suas.** Os autores e contribuidores nÃ£o aceitam nenhuma responsabilidade por como vocÃª usa isto.
+**QuêÂ£o precisos sêÂ£o os macros das fotos de comida?** SêÂ£o estimativas de visêÂ£o, boas para acompanhar tendêÂªncias, nêÂ£o um substituto para pesar a comida. O coach avisa quando estêÂ¡ chutando, e vocêÂª ainda deve passar qualquer coisa que importe por um profissional.
 
 ---
 
-## PrÃ©-requisitos
+## Importante: nêÂ£o êÂ© aconselhamento mêÂ©dico
 
-- **Python 3.9+** â€” os scripts usam sÃ³ a stdlib, exceto `advice.py` (`pip install requests`).
-- **ffmpeg** â€” sÃ³ para `exercise_clip.py` (clipes de demonstraÃ§Ã£o de treino).
-- **Supabase CLI** â€” para aplicar as migrations.
-- **Node** â€” para rodar o agente + o servidor do dashboard.
-- **Chaves de API** (veja [`agent/.env.example`](agent/.env.example)): bot do Telegram, Supabase, OpenAI (embeddings), Google/Gemini (visÃ£o). Opcionais: WHOOP, Apify (`find-restaurants.sh`), uma API de vÃ­deo (`exercise_clip.py`).
+Este repositêÂ³rio êÂ© um **blueprint de software** para construir um assistente pessoal de acompanhamento de saêÂºde. **NêÂ£o** êÂ© aconselhamento mêÂ©dico, nutricional ou de fitness, e nada nele êÂ© uma recomendaêÂ§êÂ£o para vocêÂª.
+
+- **êâ° a experiêÂªncia de uma pessoa.** Cada meta, marcador, suplemento e hêÂ¡bito referenciado aqui êÂ© um exemplo do que funcionou para o autor, que trabalhou com mêÂ©dicos qualificados a cada passo. A sua fisiologia, exames e riscos sêÂ£o diferentes.
+- **Consulte profissionais, sempre.** Antes de agir sobre qualquer valor, painel, suplemento ou plano, converse com o seu mêÂ©dico e os especialistas pertinentes, e tenha os seus prêÂ³prios exames interpretados pelos seus prêÂ³prios profissionais, a cada passo do caminho.
+- **A IA pode alucinar.** O coach êÂ© um modelo de linguagem grande. Ele pode estar confiantemente errado, perder contexto ou inventar detalhes. Trate cada recomendaêÂ§êÂ£o que ele produzir como um gatilho para verificar com um mêÂ©dico, nêÂ£o como direêÂ§êÂ£o a seguir. Passe as sugestêÂµes da IA por profissionais de verdade, exatamente como o autor fez.
+- **As decisêÂµes sobre a sua saêÂºde sêÂ£o suas.** Os autores e contribuidores nêÂ£o aceitam nenhuma responsabilidade por como vocêÂª usa isto.
+
+---
+
+## PrêÂ©-requisitos
+
+- **Python 3.9+** ê¢â¬â os scripts usam sêÂ³ a stdlib, exceto `advice.py` (`pip install requests`).
+- **ffmpeg** ê¢â¬â sêÂ³ para `exercise_clip.py` (clipes de demonstraêÂ§êÂ£o de treino).
+- **Supabase CLI** ê¢â¬â para aplicar as migrations.
+- **Node** ê¢â¬â para rodar o agente + o servidor do dashboard.
+- **Chaves de API** (veja [`agent/.env.example`](agent/.env.example)): bot do Telegram, Supabase, OpenAI (embeddings), Google/Gemini (visêÂ£o). Opcionais: WHOOP, Apify (`find-restaurants.sh`), uma API de vêÂ­deo (`exercise_clip.py`).
 
 Copie `agent/.env.example` para `~/.env` e preencha. Nunca commite o seu `~/.env` real.
 
 ---
 
-## OperaÃ§Ã£o
+## OperaêÂ§êÂ£o
 
-**Bucket de storage** â€” um comando cria o bucket de fotos privado:
+**Bucket de storage** ê¢â¬â um comando cria o bucket de fotos privado:
 ```bash
 python3 agent/scripts/db.py mkbucket health-assets
 ```
 
 **Agendamento**
-- O sync do WHOOP Ã© determinÃ­stico; agende `agent/scripts/whoop-sync.py` algumas vezes pela manhÃ£. Use [`agent/setup/whoop-sync.plist.example`](agent/setup/whoop-sync.plist.example) (launchd do macOS) ou [`agent/setup/crontab.example`](agent/setup/crontab.example) (Linux). O agendamento 7/10/13 pega a recuperaÃ§Ã£o sempre que o WHOOP pontua a noite; repetiÃ§Ãµes sÃ£o idempotentes.
-- O check-in matinal aciona o agente (um turno do LLM), entÃ£o dispare o prompt `/checkin` toda manhÃ£ pelo scheduler da sua plataforma (o ClaudeClaw tem um embutido).
+- O sync do WHOOP êÂ© determinêÂ­stico; agende `agent/scripts/whoop-sync.py` algumas vezes pela manhêÂ£. Use [`agent/setup/whoop-sync.plist.example`](agent/setup/whoop-sync.plist.example) (launchd do macOS) ou [`agent/setup/crontab.example`](agent/setup/crontab.example) (Linux). O agendamento 7/10/13 pega a recuperaêÂ§êÂ£o sempre que o WHOOP pontua a noite; repetiêÂ§êÂµes sêÂ£o idempotentes.
+- O check-in matinal aciona o agente (um turno do LLM), entêÂ£o dispare o prompt `/checkin` toda manhêÂ£ pelo scheduler da sua plataforma (o ClaudeClaw tem um embutido).
 
-**O link `/healthdb`** â€” o comando envia um botÃ£o de deep-link para o dashboard, `https://<seu-host>/healthdb?token=<DASHBOARD_TOKEN>`. O token Ã© guardado em um cookie HttpOnly no primeiro carregamento, e entÃ£o removido da URL (veja [`agent/dashboard/routes.example.ts`](agent/dashboard/routes.example.ts)).
+**O link `/healthdb`** ê¢â¬â o comando envia um botêÂ£o de deep-link para o dashboard, `https://<seu-host>/healthdb?token=<DASHBOARD_TOKEN>`. O token êÂ© guardado em um cookie HttpOnly no primeiro carregamento, e entêÂ£o removido da URL (veja [`agent/dashboard/routes.example.ts`](agent/dashboard/routes.example.ts)).
 
 ---
 
 ## Privacidade
 
-Estes sÃ£o dados sensÃ­veis. O projeto Supabase Ã© privado e trancado (service-role no lado do servidor, sem policies anon). Mantenha o seu `CLAUDE.md` real, valores de seed, fotos e `~/.env` fora do git. Este repositÃ³rio Ã© o blueprint higienizado, nÃ£o os registros de ninguÃ©m.
+Estes sêÂ£o dados sensêÂ­veis. O projeto Supabase êÂ© privado e trancado (service-role no lado do servidor, sem policies anon). Mantenha o seu `CLAUDE.md` real, valores de seed, fotos e `~/.env` fora do git. Este repositêÂ³rio êÂ© o blueprint higienizado, nêÂ£o os registros de ninguêÂ©m.
 
 ---
 
-Projeto adaptado da comunidade ARCKHÉ TDS - Marca Arckhe
+Projeto adaptado da comunidade ARCKHê TDS - ARCKHÉe
