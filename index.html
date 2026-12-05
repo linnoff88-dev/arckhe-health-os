@@ -1,79 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-health-os — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-health-os/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-health-os</h1><p>&gt; 🌐 [English](./README.en.md) · Português</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-health-os/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-health-os/guia/">Guia</a></div>
-<div class="wrap">
-<p><a href="capa/capa.png">![arckhe-health-os — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-health-os/)</p>
-<h1>Health OS</h1>
-<p>> 🌐 <a href="./README.en.md">English</a> · <strong>Português</strong></p>
-<p>Um blueprint completo e pronto para uso de um <strong>coach de saúde pessoal com IA</strong>: um agente no Telegram que lembra de tudo no seu próprio banco de dados Supabase, lê seu wearable (WHOOP) pela API oficial, faz uma revisão matinal guiada pela recuperação e fundamenta cada resposta nos seus exames de sangue, genética, composição corporal e metas reais.</p>
-<p>Clone, aponte para o seu próprio projeto Supabase e token de bot, percorra o checklist abaixo e você terá um coach que revisa o dia anterior, lê a recuperação da última noite e te diz se hoje é dia de avançar ou recuar.</p>
-<p>> ⚠️ <strong>Não é aconselhamento médico.</strong> Isto é um blueprint de software, não orientação de saúde. Tudo aqui é simplesmente o que funcionou para uma pessoa que consultou seus médicos a cada passo. Não é uma prescrição, diagnóstico ou recomendação para você. Converse com profissionais de saúde qualificados antes de mudar qualquer coisa nos seus exames, suplementos, treino ou dieta. O coach de IA pode errar ou alucinar, então trate qualquer coisa que ele sugerir como uma pergunta para levar ao seu médico, nunca como uma instrução a seguir.</p>
-<p>!<a href="./docs/health-os-schematic.png">Mapa do sistema Health OS</a></p>
-<p>> Tudo neste repositório é genérico ou um exemplo. Não contém <strong>nenhuma informação pessoal de saúde</strong>. Traga seus próprios dados, bot e projeto Supabase. Mantenha o seu <code>CLAUDE.md</code> preenchido, seus valores de seed e seu <code>~/.env</code> fora do controle de versão.</p>
-<p>---</p>
-<h2>O que você recebe</h2>
-<ul>
-<li><strong>Um coach de saúde no Telegram</strong> fundamentado nos seus dados, não em conselhos genéricos.</li>
-<li><strong>Seu próprio banco de dados Supabase</strong> (schema completo em <code>agent/supabase/migrations/</code>): alimentação, treinos, pesagens, composição corporal, cafeína, suplementos, sinais vitais, exames, check-ins diários, metas, contexto, além de memória semântica das mensagens.</li>
-<li><strong>Um blueprint de conexão com o WHOOP</strong> de ponta a ponta: app OAuth, o redirect/callback, o sync diário, o mapeamento JSON-para-banco e os dois detalhes de produção que pegam todo mundo (user-agent do Cloudflare, rotação do refresh token).</li>
-<li><strong>Uma revisão matinal guiada pela recuperação</strong> que liga a comida/cafeína/treino de ontem a como você recuperou, e condiciona o plano de hoje a esse número.</li>
-<li><strong>Fluxos com foto</strong> (comida -> macros, exame escaneado -> marcadores, foto do corpo -> treino).</li>
-<li><strong>O dashboard ao vivo</strong> (<code>agent/dashboard/</code>): exatamente o visual dark, lendo direto do Supabase.</li>
-<li><strong>Todos os diagramas</strong> gerados para explicar o sistema, embutidos ao longo do texto.</li>
-</ul>
-<h2>Um dia na vida</h2>
-<p>Um dia típico, todo no Telegram. Exemplo ilustrativo, não são números reais, e não é aconselhamento.</p>
-<ul>
-<li><strong>07:00</strong> dispara o check-in matinal: "Recuperação 71% (verde), dormiu 7h20m, HRV 64, FC de repouso 52. A proteína de ontem bateu a meta e a cafeína foi cedo e moderada, essa rodada limpa é o motivo de você estar verde. Hoje é dia de avançar, coloque os carboidratos em torno do treino. Peso desta manhã? Alguma PA?"</li>
-<li><strong>08:30</strong> você fotografa o café da manhã: "~38g de proteína, baixa gordura saturada, registrado." (grava uma linha em <code>food_log</code>)</li>
-<li><strong>13:00</strong> você pergunta "café agora?": "Você está verde e ainda é cedo, tudo bem, mantenha abaixo do seu teto e corte no meio da tarde."</li>
-<li><strong>19:00</strong> "bife e uma taça de vinho": registrado; o coach observa que o álcool pode prejudicar a recuperação desta noite.</li>
-<li><strong>Na manhã seguinte</strong> o ciclo se fecha: "Recuperação caiu para 48% âmbar, o vinho e a refeição tardia são a causa provável. Pegue leve hoje, aposte em proteína, fibra e hidratação."</li>
-</ul>
-<p>Cada número acima é ilustrativo. As respostas do seu coach são tão boas quanto o perfil que você dá a ele, e devem sempre ser verificadas com o seu médico.</p>
-<p>---</p>
-<p>---</p>
-<h2>Arquitetura</h2>
-<p>O agente lê um <strong>snapshot da sessão</strong> compacto no início de cada turno (tendência de peso, ingestão de hoje, PA, recuperação da última noite, o padrão de sono dos 7 dias, metas), então sempre responde a partir do contexto atual. Os dados entram a partir do wearable, das fotos de comida e dos registros manuais para o Supabase; o coach raciocina sobre eles, fundamentado nos seus exames e genética; e entrega a revisão matinal, o dashboard, conselhos com fonte citada e cronogramas de suplementos.</p>
-<p>!<a href="./docs/health-os-data-model.png">Modelo de dados do Health OS</a></p>
-<p>A revisão matinal guiada pela recuperação que o coach executa todo dia:</p>
-<p>!<a href="./docs/health-os-morning-review.png">A revisão matinal guiada pela recuperação</a></p>
-<p>Veja o mapa completo acima. A estrutura do repositório:</p>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-health-os — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-health-os/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-health-os</h1><p>&gt; 🌐 [English](./README.en.md) · Português</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-health-os/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-health-os/guia/">Guia</a></div> <div class="wrap"> <p><a href="capa/capa.png">![arckhe-health-os — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-health-os/)</p> <h1>Health OS</h1> <p>> 🌐 <a href="./README.en.md">English</a> · <strong>Português</strong></p> <p>Um blueprint completo e pronto para uso de um <strong>coach de saúde pessoal com IA</strong>: um agente no Telegram que lembra de tudo no seu próprio banco de dados Supabase, lê seu wearable (WHOOP) pela API oficial, faz uma revisão matinal guiada pela recuperação e fundamenta cada resposta nos seus exames de sangue, genética, composição corporal e metas reais.</p> <p>Clone, aponte para o seu próprio projeto Supabase e token de bot, percorra o checklist abaixo e você terá um coach que revisa o dia anterior, lê a recuperação da última noite e te diz se hoje é dia de avançar ou recuar.</p> <p>> ⚠️ <strong>Não é aconselhamento médico.</strong> Isto é um blueprint de software, não orientação de saúde. Tudo aqui é simplesmente o que funcionou para uma pessoa que consultou seus médicos a cada passo. Não é uma prescrição, diagnóstico ou recomendação para você. Converse com profissionais de saúde qualificados antes de mudar qualquer coisa nos seus exames, suplementos, treino ou dieta. O coach de IA pode errar ou alucinar, então trate qualquer coisa que ele sugerir como uma pergunta para levar ao seu médico, nunca como uma instrução a seguir.</p> <p>!<a href="./docs/health-os-schematic.png">Mapa do sistema Health OS</a></p> <p>> Tudo neste repositório é genérico ou um exemplo. Não contém <strong>nenhuma informação pessoal de saúde</strong>. Traga seus próprios dados, bot e projeto Supabase. Mantenha o seu <code>CLAUDE.md</code> preenchido, seus valores de seed e seu <code>~/.env</code> fora do controle de versão.</p> <p>---</p> <h2>O que você recebe</h2> <ul> <li><strong>Um coach de saúde no Telegram</strong> fundamentado nos seus dados, não em conselhos genéricos.</li> <li><strong>Seu próprio banco de dados Supabase</strong> (schema completo em <code>agent/supabase/migrations/</code>): alimentação, treinos, pesagens, composição corporal, cafeína, suplementos, sinais vitais, exames, check-ins diários, metas, contexto, além de memória semântica das mensagens.</li> <li><strong>Um blueprint de conexão com o WHOOP</strong> de ponta a ponta: app OAuth, o redirect/callback, o sync diário, o mapeamento JSON-para-banco e os dois detalhes de produção que pegam todo mundo (user-agent do Cloudflare, rotação do refresh token).</li> <li><strong>Uma revisão matinal guiada pela recuperação</strong> que liga a comida/cafeína/treino de ontem a como você recuperou, e condiciona o plano de hoje a esse número.</li> <li><strong>Fluxos com foto</strong> (comida -> macros, exame escaneado -> marcadores, foto do corpo -> treino).</li> <li><strong>O dashboard ao vivo</strong> (<code>agent/dashboard/</code>): exatamente o visual dark, lendo direto do Supabase.</li> <li><strong>Todos os diagramas</strong> gerados para explicar o sistema, embutidos ao longo do texto.</li> </ul> <h2>Um dia na vida</h2> <p>Um dia típico, todo no Telegram. Exemplo ilustrativo, não são números reais, e não é aconselhamento.</p> <ul> <li><strong>07:00</strong> dispara o check-in matinal: "Recuperação 71% (verde), dormiu 7h20m, HRV 64, FC de repouso 52. A proteína de ontem bateu a meta e a cafeína foi cedo e moderada, essa rodada limpa é o motivo de você estar verde. Hoje é dia de avançar, coloque os carboidratos em torno do treino. Peso desta manhã? Alguma PA?"</li> <li><strong>08:30</strong> você fotografa o café da manhã: "~38g de proteína, baixa gordura saturada, registrado." (grava uma linha em <code>food_log</code>)</li> <li><strong>13:00</strong> você pergunta "café agora?": "Você está verde e ainda é cedo, tudo bem, mantenha abaixo do seu teto e corte no meio da tarde."</li> <li><strong>19:00</strong> "bife e uma taça de vinho": registrado; o coach observa que o álcool pode prejudicar a recuperação desta noite.</li> <li><strong>Na manhã seguinte</strong> o ciclo se fecha: "Recuperação caiu para 48% âmbar, o vinho e a refeição tardia são a causa provável. Pegue leve hoje, aposte em proteína, fibra e hidratação."</li> </ul> <p>Cada número acima é ilustrativo. As respostas do seu coach são tão boas quanto o perfil que você dá a ele, e devem sempre ser verificadas com o seu médico.</p> <p>---</p> <p>---</p> <h2>Arquitetura</h2> <p>O agente lê um <strong>snapshot da sessão</strong> compacto no início de cada turno (tendência de peso, ingestão de hoje, PA, recuperação da última noite, o padrão de sono dos 7 dias, metas), então sempre responde a partir do contexto atual. Os dados entram a partir do wearable, das fotos de comida e dos registros manuais para o Supabase; o coach raciocina sobre eles, fundamentado nos seus exames e genética; e entrega a revisão matinal, o dashboard, conselhos com fonte citada e cronogramas de suplementos.</p> <p>!<a href="./docs/health-os-data-model.png">Modelo de dados do Health OS</a></p> <p>A revisão matinal guiada pela recuperação que o coach executa todo dia:</p> <p>!<a href="./docs/health-os-morning-review.png">A revisão matinal guiada pela recuperação</a></p> <p>Veja o mapa completo acima. A estrutura do repositório:</p> <pre>
 health-os-private/
 ├── README.md                  ← você está aqui (visão geral + o checklist de testes)
 ├── docs/
@@ -88,253 +44,47 @@ health-os-private/
     ├── scripts/               ← estado, memória, db, WHOOP, suplementos, conselhos, ...
     ├── supabase/migrations/   ← o schema completo + seed de exemplo
     └── dashboard/             ← o dashboard web ao vivo (página + camada de dados + rotas)
-</pre>
-<p>---</p>
-<h2>A conexão com o WHOOP (o blueprint principal)</h2>
-<h3>Configuração única</h3>
-<p>!<a href="./docs/whoop-1-setup.png">Fluxo de configuração do WHOOP</a></p>
-<h3>Caminho dos dados: JSON da API até o coach</h3>
-<p>!<a href="./docs/whoop-2-data.png">Caminho dos dados do WHOOP</a></p>
-<p>Walkthrough completo em <a href="./docs/BUILD_GUIDE.md"><code>docs/BUILD_GUIDE.md</code></a>. A versão curta: crie um app WHOOP, registre <code>https://<seu-host>/whoop/callback</code>, habilite <code>read:recovery read:sleep read:cycles offline</code>, autorize uma vez, e um cron diário (<code>agent/scripts/whoop-sync.py</code>) puxa recuperação + sono para a tabela <code>vitals</code>. Ele rotaciona o refresh token a cada execução e envia um user-agent de navegador (o Cloudflare bane o padrão do Python).</p>
-<p>---</p>
-<h2>Variáveis de ambiente</h2>
-<p>Todo segredo vive em <code>~/.env</code> (seu diretório home, nunca um <code>.env</code> de projeto, nunca commitado):</p>
-<table>
-<tr><th>Variável</th><th>Finalidade</th></tr>
-<tr><th>`HEALTH_BOT_TOKEN`</th><th>Token do bot do Telegram (do @BotFather)</th></tr>
-<tr><th>`SUPABASE_URL`</th><th>`https://&lt;project-ref&gt;.supabase.co`</th></tr>
-<tr><th>`SUPABASE_SERVICE_ROLE_KEY`</th><th>Acesso ao DB no lado do servidor (ignora o RLS)</th></tr>
-<tr><th>`SUPABASE_ANON_KEY`</th><th>Chave pública (com RLS, não lê nada)</th></tr>
-<tr><th>`SUPABASE_DB_PASSWORD`</th><th>Para as migrations do CLI `supabase`</th></tr>
-<tr><th>`OPENAI_API_KEY`</th><th>Embeddings para a memória semântica</th></tr>
-<tr><th>`GOOGLE_API_KEY`</th><th>Visão para fotos de comida/exames + clipes de treino (Gemini)</th></tr>
-<tr><th>`DASHBOARD_TOKEN`</th><th>Protege o dashboard web</th></tr>
-<tr><th>`WHOOP_CLIENT_ID`, `WHOOP_CLIENT_SECRET`</th><th>Credenciais do seu app WHOOP</th></tr>
-<tr><th>`WHOOP_REFRESH_TOKEN`</th><th>Escrito pelo callback OAuth, rotacionado a cada sync</th></tr>
-</table>
-<p>---</p>
-<h2>Início rápido</h2>
-<p>1. Provisione um projeto Supabase privado; faça o push de <code>agent/supabase/migrations/</code>.</p>
-<p>2. Crie um bucket de storage privado <code>health-assets</code>.</p>
-<p>3. Preencha <code>~/.env</code> (chaves do Supabase, <code>OPENAI_API_KEY</code>, <code>GOOGLE_API_KEY</code>, seu <code>HEALTH_BOT_TOKEN</code> e <code>WHOOP_CLIENT_ID/SECRET</code>).</p>
-<p>4. Crie um bot do Telegram via @BotFather; defina <code>telegram_bot_token_env</code> em <code>agent.yaml</code>.</p>
-<p>5. Copie <code>CLAUDE.md</code> e preencha com o seu próprio perfil.</p>
-<p>6. Conecte o WHOOP (OAuth único). Agende o sync + o check-in matinal.</p>
-<p>Detalhes completos: <a href="./docs/BUILD_GUIDE.md"><code>docs/BUILD_GUIDE.md</code></a>.</p>
-<p>---</p>
-<h2>Checklist de validação</h2>
-<p>Trabalhe de cima para baixo. Marque cada caixa assim que verificar pessoalmente no seu próprio setup.</p>
-<h3>Supabase + schema</h3>
-<ul>
-<li>[ ] Projeto Supabase privado provisionado em uma região apropriada</li>
-<li>[ ] Extensão <code>pgvector</code> habilitada (a migration <code>0001_init.sql</code> faz isso)</li>
-<li>[ ] Todas as migrations aplicadas; todas as 14 tabelas existem</li>
-<li>[ ] RLS habilitado em todas as tabelas, sem policies (a chave anon não lê nada)</li>
-<li>[ ] Bucket de storage privado <code>health-assets</code> criado</li>
-<li>[ ] Seed de exemplo substituído pelas suas próprias metas + contexto (<code>0002_seed_example.sql</code>)</li>
-<li>[ ] <code>scripts/db.py select goals</code> retorna as suas linhas</li>
-</ul>
-<h3>Agente + Telegram</h3>
-<ul>
-<li>[ ] Bot criado via @BotFather, token em <code>~/.env</code></li>
-<li>[ ] O agente sobe e responde a uma mensagem comum no Telegram</li>
-<li>[ ] Slash commands aparecem no menu "/" (<code>/checkin</code>, <code>/today</code>, <code>/sofar</code>, <code>/newday</code>, <code>/supplements</code>, <code>/advice</code>)</li>
-<li>[ ] <code>CLAUDE.md</code> preenchido com o seu perfil real (meta, exames de sangue, genética, restrições)</li>
-<li>[ ] O snapshot do <code>state.py</code> imprime seu peso, ingestão e metas</li>
-</ul>
-<h3>Registro (logging)</h3>
-<ul>
-<li>[ ] Uma foto de comida é lida e gravada em <code>food_log</code> com macros + flags</li>
-<li>[ ] Uma mensagem de peso grava uma linha em <code>weigh_ins</code></li>
-<li>[ ] Uma mensagem de treino / cafeína / suplemento grava a sua linha</li>
-<li>[ ] Uma leitura de PA grava uma linha em <code>vitals</code></li>
-<li>[ ] Um escaneamento de exame extrai marcadores para <code>lab_results</code></li>
-<li>[ ] A recuperação semântica (<code>mem.py recall</code>) retorna mensagens passadas relevantes</li>
-</ul>
-<h3>WHOOP</h3>
-<ul>
-<li>[ ] App de desenvolvedor WHOOP criado; escopos habilitados</li>
-<li>[ ] URI de redirect registrada exatamente e salva</li>
-<li>[ ] OAuth único concluído; <code>WHOOP_REFRESH_TOKEN</code> escrito em <code>~/.env</code></li>
-<li>[ ] <code>whoop-sync.py</code> roda e grava <code>recovery_pct</code>, <code>hrv_ms</code>, <code>resting_hr</code>, <code>sleep_hours</code></li>
-<li>[ ] Rodar o sync de novo é idempotente (sem linhas duplicadas para um dia)</li>
-<li>[ ] O cron está agendado e dispara de manhã</li>
-<li>[ ] Rotação do token verificada (uma segunda execução ainda funciona, sem <code>invalid_grant</code>)</li>
-<li>[ ] User-agent de navegador confirmado (sem erro 1010 do Cloudflare)</li>
-</ul>
-<h3>Comportamento de coaching</h3>
-<ul>
-<li>[ ] O check-in matinal dispara e abre com a recuperação da última noite</li>
-<li>[ ] O check-in liga as escolhas de ontem ao número da recuperação</li>
-<li>[ ] O plano de hoje é visivelmente condicionado à recuperação (verde = avançar, vermelho = pegar leve)</li>
-<li>[ ] Um "devo comer isso dado como dormi" sob demanda puxa a recuperação e lidera com ela</li>
-<li>[ ] <code>coach_summary</code> registra a recuperação + a sua causa (o histórico se acumula)</li>
-<li>[ ] A tendência de sono/recuperação dos 7 dias aparece no snapshot</li>
-</ul>
-<h3>Opcional</h3>
-<ul>
-<li>[ ] Dashboard de tendências ao vivo acessível e mostrando o card de Sono & Recuperação</li>
-<li>[ ] Geração do clipe de demonstração de treino funciona (<code>exercise_clip.py</code>)</li>
-<li>[ ] O RAG de conselhos de influenciadores retorna dicas com fonte citada, reconciliadas com os seus dados</li>
-</ul>
-<p>---</p>
-<h2>O painel em torno do qual este sistema é construído</h2>
-<p>O coach é mais útil quando fundamentado em uma linha de base abrangente. Este é o conjunto completo de <strong>marcadores de sangue</strong> e <strong>SNPs de DNA</strong> que o design acompanha, o mesmo painel sobre o qual o schema, as risk flags e as metas são modelados. Uma caixa por exame, para você ir marcando conforme os solicita. Apenas os nomes, sem valores ou genótipos; os seus próprios resultados vivem nas suas linhas privadas de <code>lab_results</code> e no seu <code>CLAUDE.md</code> preenchido.</p>
-<h3>Marcadores de sangue</h3>
-<p><strong>Cardiometabólicos</strong></p>
-<ul>
-<li>[ ] LDL-C</li>
-<li>[ ] ApoB</li>
-<li>[ ] ApoA-1</li>
-<li>[ ] Lp(a)</li>
-<li>[ ] hs-CRP</li>
-<li>[ ] HOMA-IR (glicose de jejum + insulina)</li>
-</ul>
-<p><strong>Hormônios</strong></p>
-<ul>
-<li>[ ] Testosterona, total</li>
-<li>[ ] Testosterona, livre</li>
-<li>[ ] SHBG</li>
-<li>[ ] Estradiol</li>
-<li>[ ] DHEA-S</li>
-<li>[ ] Pregnenolona</li>
-<li>[ ] Cortisol (manhã)</li>
-</ul>
-<p><strong>Tireoide</strong></p>
-<ul>
-<li>[ ] T3 reverso</li>
-<li>[ ] Painel tireoidiano (TSH, T3 livre, T4 livre)</li>
-</ul>
-<p><strong>Fígado</strong></p>
-<ul>
-<li>[ ] ALT</li>
-<li>[ ] AST</li>
-</ul>
-<p><strong>Metilação</strong></p>
-<ul>
-<li>[ ] Homocisteína</li>
-</ul>
-<p><strong>Vitaminas + minerais</strong></p>
-<ul>
-<li>[ ] Vitamina D (25-OH)</li>
-<li>[ ] Magnésio</li>
-<li>[ ] Zinco</li>
-<li>[ ] Cobre</li>
-<li>[ ] Selênio</li>
-</ul>
-<p><strong>Base (foundation)</strong></p>
-<ul>
-<li>[ ] Painel lipídico completo</li>
-<li>[ ] Hemograma completo (CBC)</li>
-<li>[ ] Painel metabólico abrangente</li>
-</ul>
-<h3>SNPs de DNA</h3>
-<p><strong>Lipídios + cardiovascular</strong></p>
-<ul>
-<li>[ ] APOE</li>
-<li>[ ] LPA</li>
-<li>[ ] PCSK9</li>
-<li>[ ] CETP</li>
-<li>[ ] ACE</li>
-<li>[ ] AGT</li>
-<li>[ ] NOS3 (eNOS)</li>
-</ul>
-<p><strong>Metilação / vitaminas do complexo B</strong></p>
-<ul>
-<li>[ ] MTHFR</li>
-<li>[ ] MTHFD1</li>
-<li>[ ] MTR</li>
-<li>[ ] MTRR</li>
-<li>[ ] CBS</li>
-</ul>
-<p><strong>Detox (Fase II)</strong></p>
-<ul>
-<li>[ ] GSTM1</li>
-<li>[ ] GSTT1</li>
-<li>[ ] GSTP1</li>
-</ul>
-<p><strong>Cafeína + neurotransmissores</strong></p>
-<ul>
-<li>[ ] COMT</li>
-<li>[ ] CYP1A2</li>
-</ul>
-<p><strong>Vitamina D</strong></p>
-<ul>
-<li>[ ] VDR</li>
-<li>[ ] CYP2R1</li>
-<li>[ ] GC</li>
-</ul>
-<p><strong>Metabólico / peso corporal</strong></p>
-<ul>
-<li>[ ] FTO</li>
-<li>[ ] PPARG</li>
-<li>[ ] TCF7L2</li>
-</ul>
-<p><strong>Inflamação / antioxidante</strong></p>
-<ul>
-<li>[ ] TNF</li>
-<li>[ ] SOD2</li>
-<li>[ ] GPX1</li>
-</ul>
-<p><strong>Outros</strong></p>
-<ul>
-<li>[ ] HFE (manejo do ferro)</li>
-<li>[ ] TAS2R38 (paladar / sensibilidade ao amargo)</li>
-</ul>
-<p>Cada marcador ou SNP mapeia para uma risk flag, um suplemento ou uma meta no schema. É assim que o coach dá conselhos cientes do mecanismo em vez de dicas genéricas.</p>
-<p>---</p>
-<h2>Por que é construído assim</h2>
-<ul>
-<li><strong>Específico ganha do genérico.</strong> Um coach fundamentado nos seus exames, genética e metas reais dá conselhos cientes do mecanismo; um bot genérico dá platitudes. Todo o design força a especificidade.</li>
-<li><strong>A memória é o produto.</strong> Tudo é gravado em linhas estruturadas, então o coach conhece todo o seu histórico e consegue enxergar padrões ao longo de semanas, não só reagir à última mensagem.</li>
-<li><strong>A recuperação é a espinha do dia.</strong> Abrir cada dia com como você de fato recuperou, e então ligar isso ao que você fez, te ensina as suas próprias alavancas.</li>
-<li><strong>Os dados do dono sempre vencem.</strong> Qualquer dica externa é reconciliada com os seus próprios números.</li>
-<li><strong>Trancado por padrão.</strong> Projeto privado, service-role no lado do servidor, segredos em <code>~/.env</code>, fora do git.</li>
-<li><strong>Não é um médico.</strong> É uma ferramenta de acompanhamento e raciocínio que te encaminha a profissionais de verdade para qualquer coisa clínica.</li>
-</ul>
-<p>---</p>
-<h2>FAQ</h2>
-<p><strong>Isto é aconselhamento médico?</strong> Não, veja "Importante: não é aconselhamento médico" acima. É um blueprint de software; verifique tudo com os seus próprios médicos.</p>
-<p><strong>Eu preciso de um WHOOP?</strong> Não. O WHOOP é o exemplo trabalhado, mas o mesmo padrão de OAuth + sync diário serve para Oura, Garmin, Fitbit ou registro manual. O coach e o dashboard funcionam com o que quer que chegue na tabela <code>vitals</code>.</p>
-<p><strong>Quanto custa rodar?</strong> O tier gratuito do Supabase dá conta de uma pessoa. Você paga pelas chamadas ao LLM, embeddings (centavos) e a visão do Gemini para fotos. A API do WHOOP é gratuita com uma assinatura.</p>
-<p><strong>Onde meus dados ficam?</strong> No seu próprio projeto Supabase privado, trancado (service-role no lado do servidor, RLS ligado sem policies). Nada sai exceto as chamadas ao LLM que você escolher fazer.</p>
-<p><strong>Pode diagnosticar ou mudar minha medicação?</strong> Não, e ele é explicitamente instruído a não fazer isso. Ele sinaliza preocupações clínicas em direção a um médico e nunca toca em medicações.</p>
-<p><strong>Quão precisos são os macros das fotos de comida?</strong> São estimativas de visão, boas para acompanhar tendências, não um substituto para pesar a comida. O coach avisa quando está chutando, e você ainda deve passar qualquer coisa que importe por um profissional.</p>
-<p>---</p>
-<h2>Importante: não é aconselhamento médico</h2>
-<p>Este repositório é um <strong>blueprint de software</strong> para construir um assistente pessoal de acompanhamento de saúde. <strong>Não</strong> é aconselhamento médico, nutricional ou de fitness, e nada nele é uma recomendação para você.</p>
-<ul>
-<li><strong>É a experiência de uma pessoa.</strong> Cada meta, marcador, suplemento e hábito referenciado aqui é um exemplo do que funcionou para o autor, que trabalhou com médicos qualificados a cada passo. A sua fisiologia, exames e riscos são diferentes.</li>
-<li><strong>Consulte profissionais, sempre.</strong> Antes de agir sobre qualquer valor, painel, suplemento ou plano, converse com o seu médico e os especialistas pertinentes, e tenha os seus próprios exames interpretados pelos seus próprios profissionais, a cada passo do caminho.</li>
-<li><strong>A IA pode alucinar.</strong> O coach é um modelo de linguagem grande. Ele pode estar confiantemente errado, perder contexto ou inventar detalhes. Trate cada recomendação que ele produzir como um gatilho para verificar com um médico, não como direção a seguir. Passe as sugestões da IA por profissionais de verdade, exatamente como o autor fez.</li>
-<li><strong>As decisões sobre a sua saúde são suas.</strong> Os autores e contribuidores não aceitam nenhuma responsabilidade por como você usa isto.</li>
-</ul>
-<p>---</p>
-<h2>Pré-requisitos</h2>
-<ul>
-<li><strong>Python 3.9+</strong> — os scripts usam só a stdlib, exceto <code>advice.py</code> (<code>pip install requests</code>).</li>
-<li><strong>ffmpeg</strong> — só para <code>exercise_clip.py</code> (clipes de demonstração de treino).</li>
-<li><strong>Supabase CLI</strong> — para aplicar as migrations.</li>
-<li><strong>Node</strong> — para rodar o agente + o servidor do dashboard.</li>
-<li><strong>Chaves de API</strong> (veja <a href="agent/.env.example"><code>agent/.env.example</code></a>): bot do Telegram, Supabase, OpenAI (embeddings), Google/Gemini (visão). Opcionais: WHOOP, Apify (<code>find-restaurants.sh</code>), uma API de vídeo (<code>exercise_clip.py</code>).</li>
-</ul>
-<p>Copie <code>agent/.env.example</code> para <code>~/.env</code> e preencha. Nunca commite o seu <code>~/.env</code> real.</p>
-<p>---</p>
-<h2>Operação</h2>
-<p><strong>Bucket de storage</strong> — um comando cria o bucket de fotos privado:</p>
-<pre>
+</pre> <p>---</p> <h2>A conexão com o WHOOP (o blueprint principal)</h2> <h3>Configuração única</h3> <p>!<a href="./docs/whoop-1-setup.png">Fluxo de configuração do WHOOP</a></p> <h3>Caminho dos dados: JSON da API até o coach</h3> <p>!<a href="./docs/whoop-2-data.png">Caminho dos dados do WHOOP</a></p> <p>Walkthrough completo em <a href="./docs/BUILD_GUIDE.md"><code>docs/BUILD_GUIDE.md</code></a>. A versão curta: crie um app WHOOP, registre <code>https://<seu-host>/whoop/callback</seu-host></code>, habilite <code>read:recovery read:sleep read:cycles offline</code>, autorize uma vez, e um cron diário (<code>agent/scripts/whoop-sync.py</code>) puxa recuperação + sono para a tabela <code>vitals</code>. Ele rotaciona o refresh token a cada execução e envia um user-agent de navegador (o Cloudflare bane o padrão do Python).</p> <p>---</p> <h2>Variáveis de ambiente</h2> <p>Todo segredo vive em <code>~/.env</code> (seu diretório home, nunca um <code>.env</code> de projeto, nunca commitado):</p> <table> <tr><th>Variável</th><th>Finalidade</th></tr> <tr><th>`HEALTH_BOT_TOKEN`</th><th>Token do bot do Telegram (do @BotFather)</th></tr> <tr><th>`SUPABASE_URL`</th><th>`https://&lt;project-ref&gt;.supabase.co`</th></tr> <tr><th>`SUPABASE_SERVICE_ROLE_KEY`</th><th>Acesso ao DB no lado do servidor (ignora o RLS)</th></tr> <tr><th>`SUPABASE_ANON_KEY`</th><th>Chave pública (com RLS, não lê nada)</th></tr> <tr><th>`SUPABASE_DB_PASSWORD`</th><th>Para as migrations do CLI `supabase`</th></tr> <tr><th>`OPENAI_API_KEY`</th><th>Embeddings para a memória semântica</th></tr> <tr><th>`GOOGLE_API_KEY`</th><th>Visão para fotos de comida/exames + clipes de treino (Gemini)</th></tr> <tr><th>`DASHBOARD_TOKEN`</th><th>Protege o dashboard web</th></tr> <tr><th>`WHOOP_CLIENT_ID`, `WHOOP_CLIENT_SECRET`</th><th>Credenciais do seu app WHOOP</th></tr> <tr><th>`WHOOP_REFRESH_TOKEN`</th><th>Escrito pelo callback OAuth, rotacionado a cada sync</th></tr> </table> <p>---</p> <h2>Início rápido</h2> <p>1. Provisione um projeto Supabase privado; faça o push de <code>agent/supabase/migrations/</code>.</p> <p>2. Crie um bucket de storage privado <code>health-assets</code>.</p> <p>3. Preencha <code>~/.env</code> (chaves do Supabase, <code>OPENAI_API_KEY</code>, <code>GOOGLE_API_KEY</code>, seu <code>HEALTH_BOT_TOKEN</code> e <code>WHOOP_CLIENT_ID/SECRET</code>).</p> <p>4. Crie um bot do Telegram via @BotFather; defina <code>telegram_bot_token_env</code> em <code>agent.yaml</code>.</p> <p>5. Copie <code>CLAUDE.md</code> e preencha com o seu próprio perfil.</p> <p>6. Conecte o WHOOP (OAuth único). Agende o sync + o check-in matinal.</p> <p>Detalhes completos: <a href="./docs/BUILD_GUIDE.md"><code>docs/BUILD_GUIDE.md</code></a>.</p> <p>---</p> <h2>Checklist de validação</h2> <p>Trabalhe de cima para baixo. Marque cada caixa assim que verificar pessoalmente no seu próprio setup.</p> <h3>Supabase + schema</h3> <ul> <li>[ ] Projeto Supabase privado provisionado em uma região apropriada</li> <li>[ ] Extensão <code>pgvector</code> habilitada (a migration <code>0001_init.sql</code> faz isso)</li> <li>[ ] Todas as migrations aplicadas; todas as 14 tabelas existem</li> <li>[ ] RLS habilitado em todas as tabelas, sem policies (a chave anon não lê nada)</li> <li>[ ] Bucket de storage privado <code>health-assets</code> criado</li> <li>[ ] Seed de exemplo substituído pelas suas próprias metas + contexto (<code>0002_seed_example.sql</code>)</li> <li>[ ] <code>scripts/db.py select goals</code> retorna as suas linhas</li> </ul> <h3>Agente + Telegram</h3> <ul> <li>[ ] Bot criado via @BotFather, token em <code>~/.env</code></li> <li>[ ] O agente sobe e responde a uma mensagem comum no Telegram</li> <li>[ ] Slash commands aparecem no menu "/" (<code>/checkin</code>, <code>/today</code>, <code>/sofar</code>, <code>/newday</code>, <code>/supplements</code>, <code>/advice</code>)</li> <li>[ ] <code>CLAUDE.md</code> preenchido com o seu perfil real (meta, exames de sangue, genética, restrições)</li> <li>[ ] O snapshot do <code>state.py</code> imprime seu peso, ingestão e metas</li> </ul> <h3>Registro (logging)</h3> <ul> <li>[ ] Uma foto de comida é lida e gravada em <code>food_log</code> com macros + flags</li> <li>[ ] Uma mensagem de peso grava uma linha em <code>weigh_ins</code></li> <li>[ ] Uma mensagem de treino / cafeína / suplemento grava a sua linha</li> <li>[ ] Uma leitura de PA grava uma linha em <code>vitals</code></li> <li>[ ] Um escaneamento de exame extrai marcadores para <code>lab_results</code></li> <li>[ ] A recuperação semântica (<code>mem.py recall</code>) retorna mensagens passadas relevantes</li> </ul> <h3>WHOOP</h3> <ul> <li>[ ] App de desenvolvedor WHOOP criado; escopos habilitados</li> <li>[ ] URI de redirect registrada exatamente e salva</li> <li>[ ] OAuth único concluído; <code>WHOOP_REFRESH_TOKEN</code> escrito em <code>~/.env</code></li> <li>[ ] <code>whoop-sync.py</code> roda e grava <code>recovery_pct</code>, <code>hrv_ms</code>, <code>resting_hr</code>, <code>sleep_hours</code></li> <li>[ ] Rodar o sync de novo é idempotente (sem linhas duplicadas para um dia)</li> <li>[ ] O cron está agendado e dispara de manhã</li> <li>[ ] Rotação do token verificada (uma segunda execução ainda funciona, sem <code>invalid_grant</code>)</li> <li>[ ] User-agent de navegador confirmado (sem erro 1010 do Cloudflare)</li> </ul> <h3>Comportamento de coaching</h3> <ul> <li>[ ] O check-in matinal dispara e abre com a recuperação da última noite</li> <li>[ ] O check-in liga as escolhas de ontem ao número da recuperação</li> <li>[ ] O plano de hoje é visivelmente condicionado à recuperação (verde = avançar, vermelho = pegar leve)</li> <li>[ ] Um "devo comer isso dado como dormi" sob demanda puxa a recuperação e lidera com ela</li> <li>[ ] <code>coach_summary</code> registra a recuperação + a sua causa (o histórico se acumula)</li> <li>[ ] A tendência de sono/recuperação dos 7 dias aparece no snapshot</li> </ul> <h3>Opcional</h3> <ul> <li>[ ] Dashboard de tendências ao vivo acessível e mostrando o card de Sono & Recuperação</li> <li>[ ] Geração do clipe de demonstração de treino funciona (<code>exercise_clip.py</code>)</li> <li>[ ] O RAG de conselhos de influenciadores retorna dicas com fonte citada, reconciliadas com os seus dados</li> </ul> <p>---</p> <h2>O painel em torno do qual este sistema é construído</h2> <p>O coach é mais útil quando fundamentado em uma linha de base abrangente. Este é o conjunto completo de <strong>marcadores de sangue</strong> e <strong>SNPs de DNA</strong> que o design acompanha, o mesmo painel sobre o qual o schema, as risk flags e as metas são modelados. Uma caixa por exame, para você ir marcando conforme os solicita. Apenas os nomes, sem valores ou genótipos; os seus próprios resultados vivem nas suas linhas privadas de <code>lab_results</code> e no seu <code>CLAUDE.md</code> preenchido.</p> <h3>Marcadores de sangue</h3> <p><strong>Cardiometabólicos</strong></p> <ul> <li>[ ] LDL-C</li> <li>[ ] ApoB</li> <li>[ ] ApoA-1</li> <li>[ ] Lp(a)</li> <li>[ ] hs-CRP</li> <li>[ ] HOMA-IR (glicose de jejum + insulina)</li> </ul> <p><strong>Hormônios</strong></p> <ul> <li>[ ] Testosterona, total</li> <li>[ ] Testosterona, livre</li> <li>[ ] SHBG</li> <li>[ ] Estradiol</li> <li>[ ] DHEA-S</li> <li>[ ] Pregnenolona</li> <li>[ ] Cortisol (manhã)</li> </ul> <p><strong>Tireoide</strong></p> <ul> <li>[ ] T3 reverso</li> <li>[ ] Painel tireoidiano (TSH, T3 livre, T4 livre)</li> </ul> <p><strong>Fígado</strong></p> <ul> <li>[ ] ALT</li> <li>[ ] AST</li> </ul> <p><strong>Metilação</strong></p> <ul> <li>[ ] Homocisteína</li> </ul> <p><strong>Vitaminas + minerais</strong></p> <ul> <li>[ ] Vitamina D (25-OH)</li> <li>[ ] Magnésio</li> <li>[ ] Zinco</li> <li>[ ] Cobre</li> <li>[ ] Selênio</li> </ul> <p><strong>Base (foundation)</strong></p> <ul> <li>[ ] Painel lipídico completo</li> <li>[ ] Hemograma completo (CBC)</li> <li>[ ] Painel metabólico abrangente</li> </ul> <h3>SNPs de DNA</h3> <p><strong>Lipídios + cardiovascular</strong></p> <ul> <li>[ ] APOE</li> <li>[ ] LPA</li> <li>[ ] PCSK9</li> <li>[ ] CETP</li> <li>[ ] ACE</li> <li>[ ] AGT</li> <li>[ ] NOS3 (eNOS)</li> </ul> <p><strong>Metilação / vitaminas do complexo B</strong></p> <ul> <li>[ ] MTHFR</li> <li>[ ] MTHFD1</li> <li>[ ] MTR</li> <li>[ ] MTRR</li> <li>[ ] CBS</li> </ul> <p><strong>Detox (Fase II)</strong></p> <ul> <li>[ ] GSTM1</li> <li>[ ] GSTT1</li> <li>[ ] GSTP1</li> </ul> <p><strong>Cafeína + neurotransmissores</strong></p> <ul> <li>[ ] COMT</li> <li>[ ] CYP1A2</li> </ul> <p><strong>Vitamina D</strong></p> <ul> <li>[ ] VDR</li> <li>[ ] CYP2R1</li> <li>[ ] GC</li> </ul> <p><strong>Metabólico / peso corporal</strong></p> <ul> <li>[ ] FTO</li> <li>[ ] PPARG</li> <li>[ ] TCF7L2</li> </ul> <p><strong>Inflamação / antioxidante</strong></p> <ul> <li>[ ] TNF</li> <li>[ ] SOD2</li> <li>[ ] GPX1</li> </ul> <p><strong>Outros</strong></p> <ul> <li>[ ] HFE (manejo do ferro)</li> <li>[ ] TAS2R38 (paladar / sensibilidade ao amargo)</li> </ul> <p>Cada marcador ou SNP mapeia para uma risk flag, um suplemento ou uma meta no schema. É assim que o coach dá conselhos cientes do mecanismo em vez de dicas genéricas.</p> <p>---</p> <h2>Por que é construído assim</h2> <ul> <li><strong>Específico ganha do genérico.</strong> Um coach fundamentado nos seus exames, genética e metas reais dá conselhos cientes do mecanismo; um bot genérico dá platitudes. Todo o design força a especificidade.</li> <li><strong>A memória é o produto.</strong> Tudo é gravado em linhas estruturadas, então o coach conhece todo o seu histórico e consegue enxergar padrões ao longo de semanas, não só reagir à última mensagem.</li> <li><strong>A recuperação é a espinha do dia.</strong> Abrir cada dia com como você de fato recuperou, e então ligar isso ao que você fez, te ensina as suas próprias alavancas.</li> <li><strong>Os dados do dono sempre vencem.</strong> Qualquer dica externa é reconciliada com os seus próprios números.</li> <li><strong>Trancado por padrão.</strong> Projeto privado, service-role no lado do servidor, segredos em <code>~/.env</code>, fora do git.</li> <li><strong>Não é um médico.</strong> É uma ferramenta de acompanhamento e raciocínio que te encaminha a profissionais de verdade para qualquer coisa clínica.</li> </ul> <p>---</p> <h2>FAQ</h2> <p><strong>Isto é aconselhamento médico?</strong> Não, veja "Importante: não é aconselhamento médico" acima. É um blueprint de software; verifique tudo com os seus próprios médicos.</p> <p><strong>Eu preciso de um WHOOP?</strong> Não. O WHOOP é o exemplo trabalhado, mas o mesmo padrão de OAuth + sync diário serve para Oura, Garmin, Fitbit ou registro manual. O coach e o dashboard funcionam com o que quer que chegue na tabela <code>vitals</code>.</p> <p><strong>Quanto custa rodar?</strong> O tier gratuito do Supabase dá conta de uma pessoa. Você paga pelas chamadas ao LLM, embeddings (centavos) e a visão do Gemini para fotos. A API do WHOOP é gratuita com uma assinatura.</p> <p><strong>Onde meus dados ficam?</strong> No seu próprio projeto Supabase privado, trancado (service-role no lado do servidor, RLS ligado sem policies). Nada sai exceto as chamadas ao LLM que você escolher fazer.</p> <p><strong>Pode diagnosticar ou mudar minha medicação?</strong> Não, e ele é explicitamente instruído a não fazer isso. Ele sinaliza preocupações clínicas em direção a um médico e nunca toca em medicações.</p> <p><strong>Quão precisos são os macros das fotos de comida?</strong> São estimativas de visão, boas para acompanhar tendências, não um substituto para pesar a comida. O coach avisa quando está chutando, e você ainda deve passar qualquer coisa que importe por um profissional.</p> <p>---</p> <h2>Importante: não é aconselhamento médico</h2> <p>Este repositório é um <strong>blueprint de software</strong> para construir um assistente pessoal de acompanhamento de saúde. <strong>Não</strong> é aconselhamento médico, nutricional ou de fitness, e nada nele é uma recomendação para você.</p> <ul> <li><strong>É a experiência de uma pessoa.</strong> Cada meta, marcador, suplemento e hábito referenciado aqui é um exemplo do que funcionou para o autor, que trabalhou com médicos qualificados a cada passo. A sua fisiologia, exames e riscos são diferentes.</li> <li><strong>Consulte profissionais, sempre.</strong> Antes de agir sobre qualquer valor, painel, suplemento ou plano, converse com o seu médico e os especialistas pertinentes, e tenha os seus próprios exames interpretados pelos seus próprios profissionais, a cada passo do caminho.</li> <li><strong>A IA pode alucinar.</strong> O coach é um modelo de linguagem grande. Ele pode estar confiantemente errado, perder contexto ou inventar detalhes. Trate cada recomendação que ele produzir como um gatilho para verificar com um médico, não como direção a seguir. Passe as sugestões da IA por profissionais de verdade, exatamente como o autor fez.</li> <li><strong>As decisões sobre a sua saúde são suas.</strong> Os autores e contribuidores não aceitam nenhuma responsabilidade por como você usa isto.</li> </ul> <p>---</p> <h2>Pré-requisitos</h2> <ul> <li><strong>Python 3.9+</strong> — os scripts usam só a stdlib, exceto <code>advice.py</code> (<code>pip install requests</code>).</li> <li><strong>ffmpeg</strong> — só para <code>exercise_clip.py</code> (clipes de demonstração de treino).</li> <li><strong>Supabase CLI</strong> — para aplicar as migrations.</li> <li><strong>Node</strong> — para rodar o agente + o servidor do dashboard.</li> <li><strong>Chaves de API</strong> (veja <a href="agent/.env.example"><code>agent/.env.example</code></a>): bot do Telegram, Supabase, OpenAI (embeddings), Google/Gemini (visão). Opcionais: WHOOP, Apify (<code>find-restaurants.sh</code>), uma API de vídeo (<code>exercise_clip.py</code>).</li> </ul> <p>Copie <code>agent/.env.example</code> para <code>~/.env</code> e preencha. Nunca commite o seu <code>~/.env</code> real.</p> <p>---</p> <h2>Operação</h2> <p><strong>Bucket de storage</strong> — um comando cria o bucket de fotos privado:</p> <pre>
 python3 agent/scripts/db.py mkbucket health-assets
-</pre>
-<p><strong>Agendamento</strong></p>
-<ul>
-<li>O sync do WHOOP é determinístico; agende <code>agent/scripts/whoop-sync.py</code> algumas vezes pela manhã. Use <a href="agent/setup/whoop-sync.plist.example"><code>agent/setup/whoop-sync.plist.example</code></a> (launchd do macOS) ou <a href="agent/setup/crontab.example"><code>agent/setup/crontab.example</code></a> (Linux). O agendamento 7/10/13 pega a recuperação sempre que o WHOOP pontua a noite; repetições são idempotentes.</li>
-<li>O check-in matinal aciona o agente (um turno do LLM), então dispare o prompt <code>/checkin</code> toda manhã pelo scheduler da sua plataforma (o ClaudeClaw tem um embutido).</li>
-</ul>
-<p><strong>O link <code>/healthdb</code></strong> — o comando envia um botão de deep-link para o dashboard, <code>https://<seu-host>/healthdb?token=<DASHBOARD_TOKEN></code>. O token é guardado em um cookie HttpOnly no primeiro carregamento, e então removido da URL (veja <a href="agent/dashboard/routes.example.ts"><code>agent/dashboard/routes.example.ts</code></a>).</p>
-<p>---</p>
-<h2>Privacidade</h2>
-<p>Estes são dados sensíveis. O projeto Supabase é privado e trancado (service-role no lado do servidor, sem policies anon). Mantenha o seu <code>CLAUDE.md</code> real, valores de seed, fotos e <code>~/.env</code> fora do git. Este repositório é o blueprint higienizado, não os registros de ninguém.</p>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-health-os">arckhe-health-os</a></div>
-</body>
-</html>
+</pre> <p><strong>Agendamento</strong></p> <ul> <li>O sync do WHOOP é determinístico; agende <code>agent/scripts/whoop-sync.py</code> algumas vezes pela manhã. Use <a href="agent/setup/whoop-sync.plist.example"><code>agent/setup/whoop-sync.plist.example</code></a> (launchd do macOS) ou <a href="agent/setup/crontab.example"><code>agent/setup/crontab.example</code></a> (Linux). O agendamento 7/10/13 pega a recuperação sempre que o WHOOP pontua a noite; repetições são idempotentes.</li> <li>O check-in matinal aciona o agente (um turno do LLM), então dispare o prompt <code>/checkin</code> toda manhã pelo scheduler da sua plataforma (o ClaudeClaw tem um embutido).</li> </ul> <p><strong>O link <code>/healthdb</code></strong> — o comando envia um botão de deep-link para o dashboard, <code>https://<seu-host>/healthdb?token=<dashboard_token></dashboard_token></seu-host></code>. O token é guardado em um cookie HttpOnly no primeiro carregamento, e então removido da URL (veja <a href="agent/dashboard/routes.example.ts"><code>agent/dashboard/routes.example.ts</code></a>).</p> <p>---</p> <h2>Privacidade</h2> <p>Estes são dados sensíveis. O projeto Supabase é privado e trancado (service-role no lado do servidor, sem policies anon). Mantenha o seu <code>CLAUDE.md</code> real, valores de seed, fotos e <code>~/.env</code> fora do git. Este repositório é o blueprint higienizado, não os registros de ninguém.</p> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-health-os">arckhe-health-os</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

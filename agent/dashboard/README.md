@@ -2,7 +2,7 @@
 
 The live web dashboard, the exact look and feel: a dark, premium, self-contained trends board that reads straight from your Supabase project and updates live. Drag-and-resize cards on desktop, a clean stacked view on mobile.
 
-![Health OS system map](../docs/health-os-schematic.png)
+![Health OS system map](https://linnoff88-dev.github.io/arckhe-health-os/)
 
 The dashboard is the "Live dashboard" output in the map above. It shows weight vs target, the **Sleep & Recovery** card (WHOOP), blood pressure, caffeine, nutrition, body composition, training, supplements, goals, and labs, over a 7 / 30 / 90-day window.
 
